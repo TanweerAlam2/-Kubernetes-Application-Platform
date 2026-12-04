@@ -1,0 +1,7 @@
+# Example only. Use the provisioner supported by your cluster.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: employee-platform-local
+provisioner: rancher.io/local-path
+volumeBindingMode: WaitForFirstConsumer

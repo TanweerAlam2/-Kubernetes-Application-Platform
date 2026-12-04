@@ -1,0 +1,2 @@
+import { escapeHtml } from '../utils.js';
+export function employeeRow(employee){return `<tr><td><strong>${escapeHtml(employee.name)}</strong></td><td>${escapeHtml(employee.email)}</td><td>${escapeHtml(employee.department)}</td><td>${escapeHtml(employee.job_title||'—')}</td><td><div class="action-group"><button class="small-btn" data-action="edit" data-id="${employee.id}">Edit</button><button class="small-btn danger" data-action="delete" data-id="${employee.id}">Delete</button></div></td></tr>`}

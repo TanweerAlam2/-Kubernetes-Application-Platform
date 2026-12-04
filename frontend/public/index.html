@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Employee management dashboard"><title>PeopleOps | Employee Platform</title>
+  <link rel="stylesheet" href="/src/css/style.css"><link rel="stylesheet" href="/src/css/dashboard.css">
+  <link rel="stylesheet" href="/src/css/forms.css"><link rel="stylesheet" href="/src/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header id="navbar"></header>
+    <div class="layout"><aside id="sidebar"></aside>
+      <main class="main-content">
+        <section id="auth-panel" class="panel auth-panel">
+          <div><p class="eyebrow">PEOPLE OPERATIONS</p><h1>Welcome to PeopleOps</h1><p class="muted">Sign in or create an account to manage your employee directory.</p></div>
+          <form id="auth-form" class="form-grid">
+            <label id="name-field" class="hidden">Full name<input name="name" autocomplete="name" minlength="2"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+            <button class="btn primary" type="submit" id="auth-submit">Sign in</button>
+            <button class="link-button" type="button" id="auth-toggle">Need an account? Register</button>
+          </form>
+        </section>
+        <section id="dashboard" class="hidden">
+          <div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Employee dashboard</h1><p class="muted">Manage your team's directory in one place.</p></div><button class="btn primary" id="add-employee">+ Add employee</button></div>
+          <div class="stats-grid"><article class="stat-card"><span>Total employees</span><strong id="employee-count">0</strong></article><article class="stat-card"><span>Departments</span><strong id="department-count">0</strong></article><article class="stat-card"><span>Platform status</span><strong class="status-ok">Online</strong></article></div>
+          <section class="panel"><div class="toolbar"><div><h2>Employee directory</h2><p class="muted">Search, update or remove employee records.</p></div><input id="employee-search" type="search" placeholder="Search employees…" aria-label="Search employees"></div>
+            <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Job title</th><th>Actions</th></tr></thead><tbody id="employee-list"><tr><td colspan="5">Loading employees…</td></tr></tbody></table></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="employee-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card"><div class="modal-heading"><h2 id="modal-title">Add employee</h2><button id="modal-close" class="icon-button" aria-label="Close">×</button></div>
+      <form id="employee-form" class="form-grid">
+        <input type="hidden" name="id"><label>Full name<input name="name" required minlength="2" maxlength="100"></label>
+        <label>Email<input name="email" type="email" required maxlength="254"></label>
+        <label>Department<input name="department" required maxlength="80"></label>
+        <label>Job title<input name="job_title" maxlength="100"></label>
+        <div class="form-actions"><button type="button" class="btn secondary" id="modal-cancel">Cancel</button><button class="btn primary" type="submit">Save employee</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script type="module" src="/src/js/main.js"></script>
+</body></html>

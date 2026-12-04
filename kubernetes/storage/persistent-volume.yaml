@@ -1,0 +1,13 @@
+# Optional static PV for a single-node lab. Create the host directory on that node first.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: employee-platform-pv
+spec:
+  capacity: {storage: 2Gi}
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: /mnt/data/employee-platform-postgres
+    type: DirectoryOrCreate

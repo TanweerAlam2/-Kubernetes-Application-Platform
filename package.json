@@ -1,0 +1,11 @@
+{
+  "name": "kubernetes-app-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack employee management platform for Docker, Kubernetes and Helm practice",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "dev:backend": "npm --prefix backend run dev"
+  }
+}

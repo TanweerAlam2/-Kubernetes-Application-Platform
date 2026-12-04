@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+  # Add a ServiceMonitor or Kubernetes pod discovery when Prometheus Operator is installed.
+  - job_name: employee-platform-backend
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['employee-platform-backend:5000']

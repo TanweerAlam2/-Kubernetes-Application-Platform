@@ -1,0 +1,7 @@
+Employee platform release: {{ .Release.Name }}
+Frontend service: {{ include "app-platform.fullname" . }}-frontend
+Backend service: {{ include "app-platform.fullname" . }}-backend
+PostgreSQL PVC: {{ include "app-platform.fullname" . }}-postgres
+
+Check status:
+  kubectl get pods,svc,pvc -n {{ .Release.Namespace }}

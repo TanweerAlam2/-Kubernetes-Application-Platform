@@ -1,0 +1,1 @@
+# No RoleBinding is needed while the application has no Kubernetes API access.

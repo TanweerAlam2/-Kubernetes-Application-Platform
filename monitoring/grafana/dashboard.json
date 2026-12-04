@@ -1,0 +1,10 @@
+{
+  "title": "Employee Platform - Starter Dashboard",
+  "uid": "employee-platform",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "panels": [
+    {"id":1,"type":"timeseries","title":"HTTP requests (requires /metrics instrumentation)","gridPos":{"h":8,"w":24,"x":0,"y":0},"datasource":{"type":"prometheus","uid":"${DS_PROMETHEUS}"},"targets":[{"expr":"sum(rate(http_requests_total[5m]))","refId":"A"}]}
+  ]
+}

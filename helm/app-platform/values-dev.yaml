@@ -1,0 +1,6 @@
+replicaCount: 1
+backend: 
+  replicas: 1
+  resources: {requests: {cpu: 50m, memory: 96Mi}, limits: {cpu: 300m, memory: 384Mi}}
+frontend:
+  service: {type: NodePort, port: 80, targetPort: 8080, nodePort: 30080}

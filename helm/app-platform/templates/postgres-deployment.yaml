@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "app-platform.fullname" . }}-postgres
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: {{ include "app-platform.fullname" . }}-postgres}
+  template:
+    metadata:
+      labels: {app: {{ include "app-platform.fullname" . }}-postgres}
+    spec:
+      containers:
+        - name: postgres
+          image: "{{ .Values.postgres.image.repository }}:{{ .Values.postgres.image.tag }}"
+          ports: [{name: postgres, containerPort: 5432}]
+          env:
+            - name: POSTGRES_DB
+              value: {{ .Values.postgres.auth.database | quote }}
+            - name: POSTGRES_USER
+              value: {{ .Values.postgres.auth.username | quote }}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: {{ include "app-platform.fullname" . }}-secret, key: DB_PASSWORD}}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: init-sql, mountPath: /docker-entrypoint-initdb.d/001-schema.sql, subPath: init.sql, readOnly: true}
+          readinessProbe: {exec: {command: ["sh", "-c", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]}, initialDelaySeconds: 10, periodSeconds: 5}
+          livenessProbe: {exec: {command: ["sh", "-c", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]}, initialDelaySeconds: 20, periodSeconds: 10}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: {{ include "app-platform.fullname" . }}-postgres}
+        - name: init-sql
+          configMap: {name: {{ include "app-platform.fullname" . }}-config}

@@ -1,0 +1,28 @@
+name: Deploy to Kubernetes
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Immutable image tag (Git SHA)
+        required: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - uses: azure/setup-kubectl@v4
+      - name: Configure kubeconfig
+        run: |
+          mkdir -p "$HOME/.kube"
+          echo "${{ secrets.KUBECONFIG_B64 }}" | base64 -d > "$HOME/.kube/config"
+          chmod 600 "$HOME/.kube/config"
+      - name: Deploy release
+        run: |
+          helm upgrade --install employee-platform ./helm/app-platform -n employee-platform --create-namespace \
+            --set fullnameOverride=employee-platform \
+            --set frontend.image.repository=${{ secrets.DOCKERHUB_USERNAME }}/employee-frontend \
+            --set backend.image.repository=${{ secrets.DOCKERHUB_USERNAME }}/employee-backend \
+            --set frontend.image.tag=${{ inputs.image_tag }} --set backend.image.tag=${{ inputs.image_tag }} \
+            --set postgres.auth.password='${{ secrets.DB_PASSWORD }}' --set jwtSecret='${{ secrets.JWT_SECRET }}' --wait

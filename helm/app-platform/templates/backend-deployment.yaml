@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "app-platform.fullname" . }}-backend
+spec:
+  replicas: {{ .Values.backend.replicas }}
+  selector:
+    matchLabels: {app: {{ include "app-platform.fullname" . }}-backend}
+  template:
+    metadata:
+      labels: {app: {{ include "app-platform.fullname" . }}-backend}
+    spec:
+      serviceAccountName: {{ include "app-platform.fullname" . }}
+      automountServiceAccountToken: false
+      containers:
+        - name: backend
+          image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
+          imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
+          ports: [{name: http, containerPort: 5000}]
+          envFrom:
+            - configMapRef: {name: {{ include "app-platform.fullname" . }}-config}
+          env:
+            - name: DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: {{ include "app-platform.fullname" . }}-secret, key: DB_PASSWORD}}
+            - name: DATABASE_URL
+              value: "postgres://$(DB_USER):$(DB_PASSWORD)@$(DB_HOST):$(DB_PORT)/$(DB_NAME)"
+            - name: JWT_SECRET
+              valueFrom: {secretKeyRef: {name: {{ include "app-platform.fullname" . }}-secret, key: JWT_SECRET}}
+          readinessProbe: {httpGet: {path: /api/health, port: http}, initialDelaySeconds: 8, periodSeconds: 10}
+          livenessProbe: {httpGet: {path: /, port: http}, initialDelaySeconds: 10, periodSeconds: 15}
+          resources: {{- toYaml .Values.backend.resources | nindent 12 }}

@@ -1,0 +1,2 @@
+# No Role is needed: application pods do not call the Kubernetes API.
+# Keep this template intentionally empty rather than granting unnecessary permissions.

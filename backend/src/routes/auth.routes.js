@@ -1,0 +1,2 @@
+import {Router} from 'express';import {AuthController} from '../controllers/auth.controller.js';import {validateBody} from '../middleware/validation.middleware.js';import {validateRegistration} from '../validators/employee.validator.js';
+const router=Router();router.post('/register',validateBody(validateRegistration),AuthController.register);router.post('/login',validateBody(b=>{const e=[];if(!b.email||!b.password)e.push('Email and password are required.');return e}),AuthController.login);export default router;

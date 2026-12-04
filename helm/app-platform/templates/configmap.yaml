@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "app-platform.fullname" . }}-config
+  labels: {{- include "app-platform.labels" . | nindent 4 }}
+data:
+  NODE_ENV: "production"
+  PORT: "5000"
+  DB_HOST: {{ include "app-platform.fullname" . }}-postgres
+  DB_PORT: "5432"
+  DB_NAME: {{ .Values.postgres.auth.database | quote }}
+  DB_USER: {{ .Values.postgres.auth.username | quote }}
+  CORS_ORIGIN: "*"
+  init.sql: |
+    CREATE TABLE IF NOT EXISTS employees (
+      id BIGSERIAL PRIMARY KEY,
+      name VARCHAR(100) NOT NULL,
+      email VARCHAR(254) NOT NULL UNIQUE,
+      department VARCHAR(80) NOT NULL,
+      job_title VARCHAR(100) NOT NULL DEFAULT '',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_employees_department ON employees(department);
+    CREATE TABLE IF NOT EXISTS users (
+      id BIGSERIAL PRIMARY KEY,
+      name VARCHAR(100) NOT NULL,
+      email VARCHAR(254) NOT NULL UNIQUE,
+      password_hash VARCHAR(100) NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
